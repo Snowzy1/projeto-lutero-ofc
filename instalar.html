@@ -19,19 +19,20 @@ ol{list-style:none;padding:0;counter-reset:n}li{counter-increment:n;position:rel
 li b{color:#ffe08a}li svg{width:23px;height:23px;vertical-align:-5px;margin:0 2px}.obs{color:#c3cef0;font-size:15.5px}[hidden]{display:none!important}
 </style></head><body><div class="cena"></div><main><img class="app" src="icone-192.png" alt=""><h1>Projeto Lutero</h1><p class="sub" id="sub">Coloque o jogo na tela do seu celular</p>
 <button class="bt" id="bt" type="button">Instalar</button>
-<section id="como" aria-live="polite"></section><a class="sem" id="sem" href="./?jogar">Jogar sem instalar</a></main>
+<section id="como" aria-live="polite"></section><a class="sem" id="sem" href="./?jogar">Jogar no navegador</a></main>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),and=/Android/.test(u),dentro=/Instagram|FBAN|FBAV|FB_IAB|; wv\)/.test(u);
 if(navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches&&!document.fullscreenElement&&(ios||and)){location.replace('./');return}
 var pt='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="12" cy="19" r="2.1"/></svg>',co='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9H6v12h12V9h-2M12 15V3M8.5 6.500 12 3l3.500 3.500"/></svg>';
 function passos(t,l,o){$('como').innerHTML='<h2>'+t+'</h2><ol>'+l.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ol>'+(o?'<p class="obs">'+o+'</p>':'')}
-var ev=null,bt=$('bt'),esp=0,tocou=0,t0=Date.now();
+var ap=0,ev=null,bt=$('bt'),esp=0,tocou=0,t0=Date.now();
 function pronto(){bt.hidden=true;$('sem').hidden=true;$('sub').textContent='Instalado!';$('como').innerHTML='<h2>Agora é só jogar</h2><p>Feche o navegador e procure o ícone <b>Projeto Lutero</b> na tela do seu aparelho. Ele pode levar alguns segundos para aparecer.</p>'}
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;if(esp){clearInterval(esp);esp=0;bt.disabled=false;$('como').innerHTML=''}bt.textContent=tocou?'Pronto! Toque para instalar':'Instalar'});addEventListener('appinstalled',pronto);
 if(ios){bt.hidden=true;if(dentro)passos('Abra no Safari primeiro',['Toque no menu desta tela e escolha <b>Abrir no navegador</b>','No Safari, siga os passos que vão aparecer']);
-else passos('Como instalar no iPhone',['Toque em <b>Compartilhar</b> '+co+'. Se não achar, toque antes nos três pontinhos do navegador','Role a lista e toque em <b>Adicionar à Tela de Início</b>','Deixe ligado <b>Abrir como app</b>, se aparecer, e toque em <b>Adicionar</b>'],'Já jogava pelo navegador? No app, toque em <b>Já tenho progresso</b> e entre com seu nome, turma e PIN.')}
+else passos('Como instalar no iPhone',['Toque em <b>Compartilhar</b> '+co+'. Se não achar, toque antes nos três pontinhos do navegador','Role a lista e toque em <b>Adicionar à Tela de Início</b>','Deixe ligado <b>Abrir como app</b>, se aparecer, e toque em <b>Adicionar</b>'],'Depois abra sempre pelo ícone: ele roda em tela cheia, sem navegador. Já jogava antes? No app, toque em <b>Já tenho progresso</b> e entre com seu nome, turma e PIN.')}
 else if(and&&dentro){bt.textContent='Abrir no Chrome';passos('Falta um passo',['Toque em <b>Abrir no Chrome</b>','Lá, toque em <b>Instalar</b>'],'Se o botão não funcionar, copie o link e cole no Chrome.');bt.onclick=function(){location.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end'}}
+else if(and&&!/[?&]chrome/.test(location.search)){bt.textContent='Baixar o aplicativo';$('sub').textContent='Aplicativo para Android';passos('Depois de baixar',['Abra o arquivo <b>projeto-lutero.apk</b>, no aviso de download ou na pasta Downloads','Se o celular pedir, permita <b>instalar apps desta fonte</b> e volte','Toque em <b>Instalar</b> e abra pelo ícone'],'Já jogava antes? No app, toque em <b>Já tenho progresso</b> e entre com seu nome, turma e PIN. <a href="?chrome" style="color:#ffe08a">Não conseguiu? Instale pelo Chrome</a>');bt.onclick=function(){location.href='projeto-lutero.apk'}}
 else{if(!and)$('sub').textContent='Coloque o jogo no seu aparelho';
 bt.onclick=function(){if(ev){var e=ev;ev=null;e.prompt();e.userChoice.then(function(r){if(r.outcome==='accepted'){bt.disabled=true;bt.textContent='Instalando…';setTimeout(pronto,9000)}else manual()});return}
 tocou=1;bt.disabled=true;$('como').innerHTML='<p class="obs">O Chrome libera a instalação em alguns segundos. Fique nesta tela.</p>';
